@@ -2,10 +2,7 @@
 
 Ce dossier contient le site web statique pour la présentation de la solution TELUQ Lockdown Browser.
 
-## 🌐 Accès au Site
 
-Le site est hébergé sur GitHub Pages à l'adresse:
-**https://emmatshi-stack.github.io/Navigateur-S-curis-/**
 
 ## 📁 Structure
 

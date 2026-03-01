@@ -1,0 +1,20 @@
+# GitHub Pages Configuration
+title: "TELUQ Lockdown Browser - Plateforme d'Examen Sécurisé"
+description: "Solution complète d'examen en ligne avec surveillance IA et navigateur verrouillé"
+author: "Emmanuel Biayi Tshibangu"
+
+# Theme
+theme: jekyll-theme-minimal
+
+# URL Configuration
+baseurl: "" # Le sous-chemin de votre site, par exemple /blog
+url: "https://emmatshi-stack.github.io" # L'URL de base de votre site
+
+# Build settings
+markdown: kramdown
+
+# Exclude files from processing
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

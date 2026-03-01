@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TELUQ Lockdown Browser - Solution complète d'examen sécurisé avec surveillance IA">
+    <meta name="author" content="Emmanuel Biayi Tshibangu">
+    <title>TELUQ Lockdown Browser - Plateforme d'Examen Sécurisé</title>
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="TELUQ Lockdown Browser - Solution d'Examen Sécurisé">
+    <meta property="og:description" content="Découvrez notre solution innovante d'examen en ligne avec surveillance par IA et navigateur verrouillé">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0066cc;
+            --primary-dark: #004c99;
+            --secondary-color: #6a4c93;
+            --accent-color: #667eea;
+            --success-color: #10b981;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --bg-white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: -2rem auto 3rem;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Architecture Section */
+        .architecture {
+            background: var(--bg-light);
+        }
+
+        .architecture-diagram {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .tech-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .tech-item i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .tech-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-item p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Statistics */
+        .stats {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 4rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Security Features */
+        .security-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .security-item {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .security-item i {
+            color: var(--success-color);
+            font-size: 1.5rem;
+            margin-top: 0.2rem;
+        }
+
+        .security-item h4 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .security-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: #1f2937;
+            color: #f3f4f6;
+            padding: 2rem;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 2rem 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Video Container */
+        .video-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-description {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* Gallery */
+        .gallery-category {
+            margin-bottom: 3rem;
+        }
+
+        .gallery-category-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            background: white;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item-caption {
+            padding: 1rem;
+            background: white;
+        }
+
+        .gallery-item-caption h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .gallery-item-caption p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 8px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10000;
+        }
+
+        .lightbox-close:hover {
+            color: #ccc;
+        }
+
+        .lightbox-caption {
+            color: white;
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .about-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5rem 0;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: white;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary-color);
+        }
+
+        .about-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .social-link:hover {
+            background: white;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 3rem 0 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.7;
+        }
+
+        .copyright {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section {
+                padding: 3rem 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                TELUQ Exam Platform
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#contexte">Contexte</a></li>
+                    <li><a href="#demo">Démo</a></li>
+                    <li><a href="#screenshots">Captures</a></li>
+                    <li><a href="#features">Fonctionnalités</a></li>
+                    <li><a href="#tech">Technologies</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="https://github.com/emmatshi-stack" target="_blank">GitHub</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content fade-in-up">
+            <h1>🎓 TELUQ Lockdown Browser</h1>
+            <p>Solution complète d'examen sécurisé avec surveillance par IA et navigateur verrouillé</p>
+            <div class="cta-buttons">
+                <a href="#demo" class="btn btn-primary">
+                    <i class="fas fa-play-circle"></i> Voir la Démo
+                </a>
+                <a href="https://github.com/emmatshi-stack/Navigateur-S-curis-" class="btn btn-secondary" target="_blank">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="mailto:tshibangubiayi@gmail.com" class="btn btn-secondary">
+                    <i class="fas fa-envelope"></i> Me Contacter
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item fade-in-up">
+                    <h3>100%</h3>
+                    <p>Navigateur Sécurisé</p>
+                </div>
+                <div class="stat-item fade-in-up">
+                    <h3>AI</h3>
+                    <p>Surveillance MediaPipe</p>
+                </div>
+                <div class="stat-item fade-in-up">
+                    <h3>Multi</h3>
+                    <p>Plateformes</p>
+                </div>
+                <div class="stat-item fade-in-up">
+                    <h3>Cloud</h3>
+                    <p>Oracle APEX</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Context & Problem Section -->
+    <section id="contexte" class="section">
+        <div class="container">
+            <h2 class="section-title">🎓 Le Défi de l'Intégrité Académique</h2>
+            <div style="max-width: 860px; margin: 0 auto;">
+
+                <p style="font-size: 1.15rem; color: var(--text-light); margin-bottom: 1.8rem; line-height: 1.8;">
+                    L'enseignement en ligne a profondément transformé l'accès à l'éducation, offrant flexibilité et inclusivité à des milliers d'étudiants. Mais cette révolution numérique a également introduit un défi de taille : <strong>comment garantir l'intégrité académique lors des examens à distance ?</strong>
+                </p>
+
+                <div style="background: #fff3cd; border-left: 4px solid #f59e0b; padding: 1.5rem 2rem; border-radius: 0 12px 12px 0; margin-bottom: 1.8rem;">
+                    <p style="font-size: 1.05rem; color: #92400e; line-height: 1.7; margin: 0;">
+                        <i class="fas fa-exclamation-triangle" style="margin-right: 0.5rem;"></i>
+                        Depuis leur domicile, certains étudiants peuvent être tentés de consulter des ressources non autorisées, de solliciter une aide extérieure, ou d'exploiter plusieurs écrans simultanément. Ces pratiques sapent la valeur des diplômes et créent une concurrence déloyale pour ceux qui jouent le jeu de l'honnêteté.
+                    </p>
+                </div>
+
+                <p style="font-size: 1.15rem; color: var(--text-light); margin-bottom: 2.5rem; line-height: 1.8;">
+                    Face à ce constat, nous avons conçu <strong style="color: var(--primary-color);">TELUQ Exam Platform</strong> : une réponse technologique complète qui replace la confiance au cœur de l'évaluation en ligne.
+                </p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem;">
+                    <div style="background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%); padding: 2rem; border-radius: 16px; border: 1px solid #bfdbfe;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🖥️</div>
+                        <h3 style="color: var(--primary-color); font-size: 1.2rem; margin-bottom: 0.75rem;">Une Plateforme Intuitive & Puissante</h3>
+                        <p style="color: var(--text-light); line-height: 1.7; font-size: 0.95rem;">
+                            Construite sur Oracle APEX, elle permet aux professeurs de créer, planifier et corriger les examens, tandis que les étudiants y accèdent de façon simple et sécurisée.
+                        </p>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); padding: 2rem; border-radius: 16px; border: 1px solid #bbf7d0;">
+                        <div style="font-size: 2.5rem; margin-bottom: 1rem;">🔒</div>
+                        <h3 style="color: #059669; font-size: 1.2rem; margin-bottom: 0.75rem;">Un Navigateur Sécurisé Multiplateforme</h3>
+                        <p style="color: var(--text-light); line-height: 1.7; font-size: 0.95rem;">
+                            Développé avec Electron, il verrouille l'environnement de l'étudiant pendant l'examen et surveille en temps réel grâce à l'intelligence artificielle (MediaPipe).
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Video Section -->
+    <section id="demo" class="section" style="background: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title">🎥 Démonstration Vidéo</h2>
+            <p class="section-subtitle">
+                Découvrez le système en action : interface utilisateur, surveillance IA, et fonctionnalités de sécurité
+            </p>
+
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <iframe
+                        src="https://www.youtube.com/embed/6TuwpWzj07E"
+                        title="TELUQ Lockdown Browser - Démonstration"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="video-description">
+                    <i class="fas fa-play-circle"></i>
+                    Vidéo de démonstration complète du navigateur sécurisé et de la plateforme d'examen
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots Gallery Section -->
+    <section id="screenshots" class="section architecture">
+        <div class="container">
+            <h2 class="section-title">📸 Captures d'Écran</h2>
+            <p class="section-subtitle">
+                Découvrez l'interface de la plateforme à travers ces captures d'écran
+            </p>
+
+            <!-- Authentification & Sécurité -->
+            <div class="gallery-category">
+                <h3 class="gallery-category-title">
+                    <i class="fas fa-lock"></i> Authentification & Sécurité
+                </h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openLightbox('images/login.png', 'Page de Connexion Teluq')">
+                        <img src="images/login.png" alt="Page de connexion" loading="lazy">
+                        <div class="gallery-item-caption">
+                            <h4>Page de Connexion</h4>
+                            <p>Interface d'authentification sécurisée</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('images/RefusLorsdelusagedunavigateur securise.png', 'Alerte Navigateur Non Autorisé')">
+                        <img src="images/RefusLorsdelusagedunavigateur securise.png" alt="Navigateur non autorisé" loading="lazy">
+                        <div class="gallery-item-caption">
+                            <h4>Navigateur Non Autorisé</h4>
+                            <p>Message de sécurité pour navigateur non certifié</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('images/detectionMultiplesEcran.png', 'Détection Écrans Multiples')">
+                        <img src="images/detectionMultiplesEcran.png" alt="Détection écrans multiples" loading="lazy">
+                        <div class="gallery-item-caption">
+                            <h4>Détection Écrans Multiples</h4>
+                            <p>Blocage automatique si plusieurs moniteurs détectés</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('images/noWebcam.png', 'Webcam Non Détectée')">
+                        <img src="images/noWebcam.png" alt="Absence de webcam" loading="lazy">
+                        <div class="gallery-item-caption">
+                            <h4>Webcam Requise</h4>
+                            <p>Message d'erreur affiché si aucune webcam n'est détectée</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interface Étudiant - Examens -->
+            <div class="gallery-category">
+                <h3 class="gallery-category-title">
+                    <i class="fas fa-user-graduate"></i> Interface Étudiant - Examens
+                </h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openLightbox('images/ListesExamenDisponible.png', 'Liste des Examens Disponibles')">
+                        <img src="images/ListesExamenDisponible.png" alt="Examens disponibles" loading="lazy">
+                        <div class="gallery-item-caption">
+                            <h4>Mes Examens</h4>
+                            <p>Liste des examens disponibles pour l'étudiant</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('images/instructionavant debutexam.png', 'Instructions Avant Examen')">
+                        <img src="images/instructionavant debutexam.png" alt="Instructions examen" loading="lazy">
+                        <div class="gallery-item-caption">
+                            <h4>Instructions - test23</h4>
+                            <p>Règles et conseils avant de commencer (5 min, 10 questions)</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('images/instructions.png', 'Instructions Test')">
+                        <img src="images/instructions.png" alt="Instructions test" loading="lazy">
+                        <div class="gallery-item-caption">
+                            <h4>Instructions - test</h4>
+                            <p>Informations sur l'examen (5 min, 3 questions)</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('images/studentExam.png', 'Question Vrai/Faux')">
+                        <img src="images/studentExam.png" alt="Question examen" loading="lazy">
+                        <div class="gallery-item-caption">
+                            <h4>Question Vrai/Faux</h4>
+                            <p>Interface d'examen - Question 2/10</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('images/studentExam (2).png', 'Question Texte Libre')">
+                        <img src="images/studentExam (2).png" alt="Question texte libre" loading="lazy">
+                        <div class="gallery-item-caption">
+                            <h4>Question Texte Libre</h4>
+                            <p>Zone de réponse pour questions ouvertes</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('images/studentExam (3).png', 'Sauvegarde Automatique')">
+                        <img src="images/studentExam (3).png" alt="Réponses sauvegardées" loading="lazy">
+                        <div class="gallery-item-caption">
+                            <h4>Réponses Sauvegardées</h4>
+                            <p>Notification de sauvegarde automatique</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interface Étudiant - Résultats -->
+            <div class="gallery-category">
+                <h3 class="gallery-category-title">
+                    <i class="fas fa-chart-bar"></i> Interface Étudiant - Résultats
+                </h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openLightbox('images/ConsultationExamParEtudiant1.png', 'Dashboard Mes Résultats')">
+                        <img src="images/ConsultationExamParEtudiant1.png" alt="Mes résultats" loading="lazy">
+                        <div class="gallery-item-caption">
+                            <h4>Mes Résultats</h4>
+                            <p>Dashboard avec statistiques et liste des examens</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('images/ConsultationExamParEtudiant2.png', 'Détails du Résultat')">
+                        <img src="images/ConsultationExamParEtudiant2.png" alt="Détails résultat" loading="lazy">
+                        <div class="gallery-item-caption">
+                            <h4>Détails du Résultat</h4>
+                            <p>Correction détaillée question par question</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interface Professeur -->
+            <div class="gallery-category">
+                <h3 class="gallery-category-title">
+                    <i class="fas fa-chalkboard-teacher"></i> Interface Professeur
+                </h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openLightbox('images/BanqueDesQuestionsGeo.png', 'Banque de Questions')">
+                        <img src="images/BanqueDesQuestionsGeo.png" alt="Banque questions" loading="lazy">
+                        <div class="gallery-item-caption">
+                            <h4>Banque de Questions</h4>
+                            <p>Gestion de la bibliothèque de questions (Géographie)</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('images/CorrectionCopieExamParProf.png', 'Correction d\'Examen')">
+                        <img src="images/CorrectionCopieExamParProf.png" alt="Correction examen" loading="lazy">
+                        <div class="gallery-item-caption">
+                            <h4>Correction d'Examen</h4>
+                            <p>Interface de correction avec attribution de points</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('images/ListeDesEvenementSuspects.png', 'Surveillance & Événements')">
+                        <img src="images/ListeDesEvenementSuspects.png" alt="Événements suspects" loading="lazy">
+                        <div class="gallery-item-caption">
+                            <h4>Surveillance & Événements</h4>
+                            <p>Liste des événements suspects détectés (NO_FACE_DETECTED)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="">
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+        <div class="container">
+            <h2 class="section-title">✨ Fonctionnalités Principales</h2>
+            <p class="section-subtitle">
+                Une solution complète qui combine sécurité, surveillance et facilité d'utilisation
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Mode Kiosque</h3>
+                    <p>Fenêtre plein écran impossible à minimiser, redimensionner ou fermer. L'étudiant reste concentré sur son examen sans distraction.</p>
+                </div>
+
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Surveillance par IA</h3>
+                    <p>Détection faciale en temps réel avec MediaPipe. Analyse des visages multiples, absence de visage, et détection de mains.</p>
+                </div>
+
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3>Détection Multi-Écrans</h3>
+                    <p>Bloque automatiquement l'examen si plusieurs moniteurs sont détectés pour éviter la triche.</p>
+                </div>
+
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <h3>Blocage d'Applications</h3>
+                    <p>Ferme automatiquement les applications non autorisées (navigateurs, messageries, outils) pendant l'examen.</p>
+                </div>
+
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-keyboard"></i>
+                    </div>
+                    <h3>Touches Désactivées</h3>
+                    <p>Bloque les raccourcis clavier sensibles (F12, Ctrl+R, Alt+F4, etc.) pour empêcher les manipulations.</p>
+                </div>
+
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Enregistrement Vidéo</h3>
+                    <p>Capture périodique de vidéos et photos pour analyse post-examen et détection de comportements suspects.</p>
+                </div>
+
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Dashboard Professeur</h3>
+                    <p>Interface complète pour surveiller les examens en temps réel et consulter les enregistrements.</p>
+                </div>
+
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Portail Étudiant</h3>
+                    <p>Interface intuitive pour passer les examens et consulter les résultats détaillés avec feedback.</p>
+                </div>
+
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Multi-Plateformes</h3>
+                    <p>Compatible Windows, macOS et Linux grâce à Electron. Un seul code pour toutes les plateformes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="section architecture">
+        <div class="container">
+            <h2 class="section-title">🏗️ Architecture du Système</h2>
+
+            <div class="architecture-diagram">
+                <h3 style="text-align: center; margin-bottom: 2rem;">Composants Principaux</h3>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    <div style="background: #f0f9ff; padding: 2rem; border-radius: 12px; border-left: 4px solid #0066cc;">
+                        <h4 style="color: #0066cc; margin-bottom: 1rem;">
+                            <i class="fas fa-desktop"></i> 1. Navigateur Sécurisé (Electron)
+                        </h4>
+                        <ul style="color: #4b5563; line-height: 2;">
+                            <li>✓ Application Electron multi-plateforme</li>
+                            <li>✓ Mode kiosque avec restrictions complètes</li>
+                            <li>✓ Surveillance MediaPipe (face + hands)</li>
+                            <li>✓ Gestion des écrans et applications</li>
+                            <li>✓ Enregistrement vidéo périodique</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: #f0fdf4; padding: 2rem; border-radius: 12px; border-left: 4px solid #10b981;">
+                        <h4 style="color: #10b981; margin-bottom: 1rem;">
+                            <i class="fas fa-cloud"></i> 2. Plateforme Web (Oracle APEX)
+                        </h4>
+                        <ul style="color: #4b5563; line-height: 2;">
+                            <li>✓ Application APEX 24.2</li>
+                            <li>✓ Gestion des utilisateurs et rôles</li>
+                            <li>✓ Création et correction d'examens</li>
+                            <li>✓ Dashboard de surveillance</li>
+                            <li>✓ API REST via ORDS</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="background: #fef3c7; padding: 2rem; border-radius: 12px; text-align: center;">
+                    <h4 style="color: #d97706; margin-bottom: 1rem;">
+                        <i class="fas fa-exchange-alt"></i> Communication
+                    </h4>
+                    <p style="color: #4b5563;">
+                        Le navigateur Electron communique avec APEX via Oracle ORDS (REST API)<br>
+                        <strong>User-Agent personnalisé:</strong> <code style="background: white; padding: 0.2rem 0.5rem; border-radius: 4px;">ExamBrowser/1.0 (Secure Mode)</code>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Features -->
+    <section id="security" class="section">
+        <div class="container">
+            <h2 class="section-title">🔐 Fonctionnalités de Sécurité</h2>
+
+            <div class="security-list">
+                <div class="security-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h4>Vérification Webcam</h4>
+                        <p>Détecte la présence d'une webcam au démarrage. Bloque l'accès si absente.</p>
+                    </div>
+                </div>
+
+                <div class="security-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h4>Navigation Restreinte</h4>
+                        <p>Autorise uniquement les URLs APEX. Bloque toute navigation externe.</p>
+                    </div>
+                </div>
+
+                <div class="security-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h4>Fenêtres Bloquées</h4>
+                        <p>Empêche l'ouverture de nouvelles fenêtres ou onglets.</p>
+                    </div>
+                </div>
+
+                <div class="security-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h4>DevTools Désactivés</h4>
+                        <p>Outils de développement complètement désactivés.</p>
+                    </div>
+                </div>
+
+                <div class="security-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h4>Seuils d'Alerte IA</h4>
+                        <p>Alertes si absence de visage >30%, visages multiples >20%, ou mains >40%.</p>
+                    </div>
+                </div>
+
+                <div class="security-item">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h4>Événements Tracés</h4>
+                        <p>Tous les comportements suspects sont enregistrés dans la base de données.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-block" style="margin-top: 3rem;">
+                <div style="color: #9ca3af; margin-bottom: 1rem;">// Exemple de configuration des seuils de détection</div>
+THRESHOLDS: {
+  NO_FACE: 30,           // % du temps sans visage
+  MULTIPLE_FACES: 20,    // % du temps avec plusieurs visages
+  HANDS_DETECTED: 40     // % du temps avec mains détectées
+}
+
+CONFIDENCE: {
+  NO_FACE: 0.85,
+  MULTIPLE_FACES: 0.95,
+  EXAM_START: 1.0,
+  MONITORING: 0.9
+}
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section id="tech" class="section architecture">
+        <div class="container">
+            <h2 class="section-title">⚙️ Stack Technologique</h2>
+
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <i class="fab fa-node-js" style="color: #339933;"></i>
+                    <h4>Electron 39</h4>
+                    <p>Framework desktop cross-platform</p>
+                </div>
+
+                <div class="tech-item">
+                    <i class="fas fa-brain" style="color: #FF6F00;"></i>
+                    <h4>MediaPipe</h4>
+                    <p>Détection faciale et de mains par IA</p>
+                </div>
+
+                <div class="tech-item">
+                    <i class="fas fa-database" style="color: #F80000;"></i>
+                    <h4>Oracle APEX</h4>
+                    <p>Low-code platform 24.2</p>
+                </div>
+
+                <div class="tech-item">
+                    <i class="fas fa-server" style="color: #0066cc;"></i>
+                    <h4>Oracle ORDS</h4>
+                    <p>API REST pour communication</p>
+                </div>
+
+                <div class="tech-item">
+                    <i class="fab fa-js-square" style="color: #F7DF1E;"></i>
+                    <h4>JavaScript</h4>
+                    <p>Node.js pour la logique métier</p>
+                </div>
+
+                <div class="tech-item">
+                    <i class="fas fa-code" style="color: #6a4c93;"></i>
+                    <h4>PL/SQL</h4>
+                    <p>Logique serveur et sécurité</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation Guide -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🚀 Installation & Démarrage</h2>
+
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="code-block">
+# Cloner le repository
+git clone https://github.com/emmatshi-stack/Navigateur-S-curis-.git
+cd Navigateur-S-curis-
+
+# Installer les dépendances
+npm install
+
+# Lancer en mode développement
+npm start
+
+# Créer un build pour production
+npm run build
+
+# Build pour distribution
+npm run dist
+                </div>
+
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-top: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">📋 Prérequis</h3>
+                    <ul style="color: var(--text-light); line-height: 2;">
+                        <li>✓ Node.js 16+ et npm</li>
+                        <li>✓ Webcam fonctionnelle</li>
+                        <li>✓ Un seul écran connecté</li>
+                        <li>✓ Accès à Oracle APEX (pour la plateforme web)</li>
+                    </ul>
+                </div>
+
+                <div style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-top: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">📦 Builds Disponibles</h3>
+                    <ul style="color: var(--text-light); line-height: 2;">
+                        <li><strong>Windows:</strong> Installateur NSIS (.exe)</li>
+                        <li><strong>macOS:</strong> Image disque (.dmg)</li>
+                        <li><strong>Linux:</strong> AppImage</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-avatar">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Emmanuel Biayi Tshibangu</h2>
+                <p style="font-size: 1.2rem; opacity: 0.95; margin-bottom: 2rem;">
+                    Développeur Full-Stack & Spécialiste en Sécurité
+                </p>
+
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem; opacity: 0.9;">
+                    Passionné par le développement d'applications sécurisées et innovantes,
+                    je combine expertise technique et créativité pour créer des solutions qui font la différence.
+                </p>
+
+                <div style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 12px; padding: 1.5rem 2rem; margin-bottom: 2rem; text-align: left;">
+                    <p style="font-size: 1rem; line-height: 1.8; margin: 0; opacity: 0.95;">
+                        <i class="fas fa-graduation-cap" style="margin-right: 0.5rem;"></i>
+                        Ce projet a été réalisé dans le cadre de l'obtention d'un <strong>Baccalauréat en science avec majeure en informatique</strong> à la <strong>Télé-université (TELUQ)</strong>, sous la direction du
+                        <a href="https://www.teluq.ca/siteweb/univ/cjauvin.html" target="_blank" style="color: #fde68a; font-weight: 600; text-decoration: underline;">Professeur Christian Jauvin</a>.
+                    </p>
+                </div>
+
+                <div class="about-skills">
+                    <span class="skill-tag"><i class="fas fa-database"></i> Oracle APEX</span>
+                    <span class="skill-tag"><i class="fas fa-code"></i> PL/SQL</span>
+                    <span class="skill-tag"><i class="fas fa-database"></i> SQL</span>
+                    <span class="skill-tag"><i class="fab fa-microsoft"></i> .NET</span>
+                    <span class="skill-tag"><i class="fab fa-java"></i> Java</span>
+                    <span class="skill-tag"><i class="fas fa-shield-alt"></i> Cybersécurité</span>
+                    <span class="skill-tag"><i class="fas fa-brain"></i> Intelligence Artificielle</span>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/emmanuel-biayi-tshibangu-a9098b1a0" target="_blank" class="social-link" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://github.com/emmatshi-stack" target="_blank" class="social-link" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="mailto:tshibangubiayi@gmail.com" class="social-link" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <a href="mailto:tshibangubiayi@gmail.com" class="btn btn-primary" style="background: white; color: var(--primary-color);">
+                        <i class="fas fa-paper-plane"></i> Contactez-moi
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="https://github.com/emmatshi-stack/Navigateur-S-curis-" target="_blank">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="#demo">Démo Vidéo</a>
+                <a href="#screenshots">Captures d'Écran</a>
+                <a href="#features">Fonctionnalités</a>
+                <a href="#tech">Technologies</a>
+                <a href="#about">À propos</a>
+            </div>
+
+            <div style="margin: 2rem 0; display: flex; gap: 1.5rem; justify-content: center;">
+                <a href="https://www.linkedin.com/in/emmanuel-biayi-tshibangu-a9098b1a0" target="_blank" style="color: white; font-size: 1.5rem; transition: color 0.3s;" onmouseover="this.style.color='#0077b5'" onmouseout="this.style.color='white'" title="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com/emmatshi-stack" target="_blank" style="color: white; font-size: 1.5rem; transition: color 0.3s;" onmouseover="this.style.color='#667eea'" onmouseout="this.style.color='white'" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="mailto:tshibangubiayi@gmail.com" style="color: white; font-size: 1.5rem; transition: color 0.3s;" onmouseover="this.style.color='#ea4335'" onmouseout="this.style.color='white'" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2026 Emmanuel Biayi Tshibangu - TELUQ Lockdown Browser</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                    Projet réalisé dans le cadre d'un travail académique à TELUQ
+                </p>
+                <p style="margin-top: 1rem; font-size: 1rem;">
+                    <i class="fas fa-envelope"></i> Contact :
+                    <a href="mailto:tshibangubiayi@gmail.com" style="color: #667eea; text-decoration: none; font-weight: 500;">
+                        tshibangubiayi@gmail.com
+                    </a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .tech-item, .security-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Lightbox functions
+        function openLightbox(imageSrc, caption) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+
+            lightboxImg.src = imageSrc;
+            lightboxCaption.textContent = caption;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close lightbox with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
